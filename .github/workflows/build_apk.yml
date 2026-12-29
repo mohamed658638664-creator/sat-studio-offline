@@ -28,6 +28,9 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
+      - name: Generate Android Gradle project
+        run: flutter create . --platforms=android
+
       - name: Build release APK
         run: flutter build apk --release
 
@@ -36,3 +39,4 @@ jobs:
         with:
           name: sat-studio-offline-apk
           path: build/app/outputs/flutter-apk/app-release.apk
+          
