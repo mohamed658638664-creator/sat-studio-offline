@@ -31,6 +31,12 @@ jobs:
       - name: Generate Android Gradle project
         run: flutter create --project-name sat_studio_offline . --platforms=android
 
+      - name: Update compileSdk and Kotlin version
+        run: |
+          sed -i 's/compileSdk = flutter.compileSdkVersion/compileSdk = 35/g' android/app/build.gradle
+          sed -i 's/compileSdkVersion flutter.compileSdkVersion/compileSdkVersion 35/g' android/app/build.gradle
+          sed -i 's/"org.jetbrains.kotlin.android" version "[^"]*"/"org.jetbrains.kotlin.android" version "1.9.24"/g' android/settings.gradle
+
       - name: Build release APK
         run: flutter build apk --release
 
@@ -39,4 +45,3 @@ jobs:
         with:
           name: sat-studio-offline-apk
           path: build/app/outputs/flutter-apk/app-release.apk
-          
